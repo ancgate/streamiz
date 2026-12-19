@@ -25,7 +25,7 @@ The same applies to the sink side: `orders-valid` and `orders-errors` are Kafka 
 
 Each message on `orders-raw` is one CSV line with no header: `orderId,customerId,product,quantity,unitPrice`.
 
-1. **Parse**: `ChoCSVReader<Order>` maps the columns by position (`[ChoCSVRecordField(n)]`) into an `Order`, with the invariant culture so `49.90` reads the same on every machine. A value that doesn't convert (`two` as a quantity) makes ChoETL throw; the exception is caught and becomes the rejection reason.
+1. **Parse**: `ChoCSVReader<Order>` maps the columns by position (`[ChoCSVRecordField(n)]`) into an `Order`, with the invariant culture so `49.90` reads the same on every machine. A value that doesn't convert (`two` as a quantity), a line without exactly five columns (`ColumnCountStrict`), or a message holding more than one line makes the parse fail; the exception is caught and becomes the rejection reason.
 2. **Validate**: order id, customer id and product are required; quantity and unit price must be positive.
 3. **Route**: `Branch` splits the stream. Valid orders are serialized to camelCase JSON and written to `orders-valid`; the others are written to `orders-errors` as `{"reason": ..., "raw": ...}`, keeping the original message so it can be fixed and replayed. The record key is kept on both sides.
 
@@ -56,7 +56,7 @@ kafka-console-consumer --bootstrap-server localhost:9092 --topic orders-errors -
 
 ## Tests
 
-`tests/ValidateAndRouteTests.cs` runs the topology with the `TopologyTestDriver`, so no Kafka is needed: the five messages above (two reach the sink, three the error topic), an empty message, and each validation rule.
+`tests/ValidateAndRouteTests.cs` runs the topology with the `TopologyTestDriver`, so no Kafka is needed: the five messages above (two reach the sink, three the error topic), an empty message, malformed messages (wrong column count, two orders in one message), and each validation rule.
 
 ```bash
 dotnet test examples/15-QueueToSink/tests

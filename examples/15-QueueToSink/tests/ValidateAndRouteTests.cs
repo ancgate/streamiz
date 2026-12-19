@@ -75,4 +75,12 @@ public class ValidateAndRouteTests
     {
         Assert.AreEqual(expected, OrderParser.Check(raw).Error);
     }
+
+    [TestCase("o1,c1,keyboard,2,49.90,unexpected")]
+    [TestCase("o1,c1,keyboard,2")]
+    [TestCase("o1,c1,keyboard,2,49.90\no2,c2,mouse,1,19.99")]
+    public void MalformedMessagesAreRejected(string raw)
+    {
+        StringAssert.StartsWith("unparseable", OrderParser.Check(raw).Error);
+    }
 }

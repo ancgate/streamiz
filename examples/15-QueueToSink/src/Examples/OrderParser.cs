@@ -19,7 +19,10 @@ public static class OrderParser
                 .ErrorMode(ChoErrorMode.ThrowAndStop);
             // invariant culture so "49.90" means the same on every machine
             reader.Configuration.Culture = CultureInfo.InvariantCulture;
-            order = reader.FirstOrDefault();
+            // exactly five columns: an extra or missing field is a malformed message, not one to trim
+            reader.Configuration.ColumnCountStrict = true;
+            // one order per message: a second line would otherwise be dropped silently
+            order = reader.SingleOrDefault();
         }
         catch (Exception e)
         {
