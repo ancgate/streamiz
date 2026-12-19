@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="ChoETL.NETStandard" Version="1.2.1.72" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\Streamiz.Examples.Common\Streamiz.Examples.Common.csproj" />
+  </ItemGroup>
+
+</Project>

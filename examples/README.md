@@ -48,6 +48,7 @@ Each example prints the input topics to create and its topology when it starts.
 | [12-Hosting](12-Hosting/README.md) | Running Streamiz in a .NET Generic Host / worker service and in ASP.NET Core |
 | [13-Testing](13-Testing/README.md) | Unit testing topologies with the `TopologyTestDriver` |
 | [14-RealWorld](14-RealWorld/README.md) | End-to-end scenarios on the sample data: e-commerce revenue, order-payment matching, fraud detection, IoT monitoring, clickstream analytics, stock candles |
+| [15-QueueToSink](15-QueueToSink/README.md) | Parsing raw queue messages with ChoETL, validating them, and routing them to a sink topic or an error topic with the reason |
 
 ## Sample data
 
